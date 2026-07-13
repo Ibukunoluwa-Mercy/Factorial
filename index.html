@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematical Operations using Loop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <section class="card">
+        <h2>Factorial Calculator</h2>
+        <p>Enter a number:</p>
+        <input type="number" id="inputNumber" placeholder="Enter your number">
+        <button onclick="calculateFactorial() ">Calculate</button>
+
+        <div id="checkResult"></div>
+    </section>
+
+
+
+    <section class="card">
+
+        <h2>Base Converter</h2>
+
+        <div>
+            <p>Number to Base:</p>
+            <input type="text" id="numberInput" placeholder="e.g. 1010 or AF">
+        </div>
+
+        <div>
+            <p>From Base:</p>
+            <select id="fromBase">
+                <option value="2">Binary (Base 2)</option>
+                <option value="8">Octal (Base 8)</option>
+                <option value="10">Decimal (Base 10)</option>
+                <option value="16">Hexadecimal (Base 16)</option>
+            </select>
+        </div>
+
+        <div>
+            <p>To Base:</p>
+            <select id="toBase">
+                <option value="2">Binary (Base 2)</option>
+                <option value="8">Octal (Base 8)</option>
+                <option value="10">Decimal (Base 10)</option>
+                <option value="16">Hexadecimal (Base 16)</option>
+            </select>
+        </div>
+
+        <button onclick="convertBase()">Convert</button>
+
+        <div id="convertBaseResult"></div>
+    </section>
+
+
+
+    <section class="card">
+        <h2>Sum Factorial</h2>
+        <input type="number" id="firstNumber" placeholder="Input number">
+        <p>Calculate Result:</p>
+        <button onclick="calculateSumFactorial()">Calculate</button>
+        <div id="resultCheck"></div>
+    </section>
+
+</body>
+
+
+<script>
+    function calculateFactorial() {
+        let variableInput = document.getElementById("inputNumber").value;
+        let number = Number(variableInput);
+
+        if (number < 0) {
+            document.getElementById("checkResult").innerHTML = "Error! Factorial for negative numbers doesn't exist.";
+            return;
+        }
+        else if (number === 0 || number === 1) {
+            document.getElementById("checkResult").innerHTML = number + "! = 1";
+            return;
+        }
+        let result = 1;
+        for (let i = 2; i <= number; i++) {
+            result = result * i;
+        }
+        document.getElementById("checkResult").innerHTML = number + "! = " + result;
+    }
+
+
+    function convertBase() {
+        let inputString = document.getElementById("numberInput").value.trim().toUpperCase();
+        let inputBase = Number(document.getElementById("fromBase").value);
+        let outputBase = Number(document.getElementById("toBase").value);
+        let resultDiv = document.getElementById("convertBaseResult");
+
+        if (inputString === "") {
+            resultDiv.innerHTML = "Please enter a number.";
+            return;
+        }
+        let decimalValue = 0;
+        const digits = "0123456789ABCDEF";
+
+        for (let i = 0; i < inputString.length; i++) {
+            let char = inputString[i];
+            let digitValue = digits.indexOf(char);
+
+            if (digitValue === -1 || digitValue >= inputBase) {
+                resultDiv.innerHTML = `Error: "${char}" is invalid for Base ${inputBase}.`;
+                return;
+            }
+            decimalValue = (decimalValue * inputBase) + digitValue;
+        }
+
+        if (outputBase === 10) {
+            resultDiv.innerHTML = `checkResult: ${decimalValue}`;
+            return;
+        }
+        let convertedResult = "";
+        let tempDecimal = decimalValue;
+
+        if (tempDecimal === 0) {
+            convertedResult = "0";
+        } else {
+            while (tempDecimal > 0) {
+                let remainder = tempDecimal % outputBase;
+                convertedResult = digits[remainder] + convertedResult;
+                tempDecimal = Math.floor(tempDecimal / outputBase);
+            }
+        }
+        resultDiv.innerHTML = `checkResult: ${convertedResult}`;
+    }
+
+    function calculateSumFactorial() {
+        let number = Number(document.getElementById("firstNumber").value);
+        let sumTotal = 0;
+        let factorialTotal = 1;
+
+
+        let sumString = "";
+        let factorialString = "";
+
+        for (i = number; i >= 1; i--) {
+            sumTotal += i;
+            factorialTotal *= i;
+
+            if (i === 1) {
+                sumString += i;
+                factorialString += i;
+            } else {
+                sumString += i + " + ";
+                factorialString += i + " * ";
+            }
+        }
+
+document.getElementById("resultCheck").innerHTML = `<strong>Summation:</strong> ${sumString} = <strong>${sumTotal}</strong>`;
+document.getElementById("resultCheck").innerHTML += `<br><strong>Factorial:</strong> ${factorialString} = <strong>${factorialTotal}</strong>`;
+
+    }
+</script>
+
+</html>
